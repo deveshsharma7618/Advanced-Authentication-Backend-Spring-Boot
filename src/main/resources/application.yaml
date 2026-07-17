@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: Advanced-Authentication-Backend
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 2000
+  cache:
+    type: redis
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+
+logging:
+  level:
+    com.deveshsharma.AdvancedAuthenticationBackendApplication: DEBUG
+    root: INFO # Keeps framework logs clean while focusing on your package
+
+
+jwt:
+  access:
+    expiration: 3600000 # 1 hour in milliseconds
+    secret: 4YjP9nT7qRmL2Xv8AzWk6HsF3cUdQeBn5MpLrV1JsT8KaZxP
+  refresh:
+    expiration: 604800000 # 7 days in milliseconds
+    secret: 8QwLm5NcRvTy1UkPdXeGhZaB4MjKsFn7WpCxDvRi9LoHtYu
